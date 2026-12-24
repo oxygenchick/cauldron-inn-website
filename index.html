@@ -52,6 +52,7 @@
   <h1 class="visually-hidden" data-i18n="gameName">Cauldron Inn</h1>
   <!-- The logo is baked into the art, so the files differ per language; the script below picks one -->
   <picture class="hero-art">
+    <source media="(max-aspect-ratio: 1/1)" data-srcset-en="assets/hero-v.jpg" data-srcset-ru="assets/hero-v-ru.jpg">
     <img data-src-en="assets/hero-h.jpg" data-src-ru="assets/hero-h-ru.jpg" fetchpriority="high" alt="The Cauldron Inn — key art: a wooden demon with horns and straw hair grins beside the logo" data-i18n-alt="altHero">
   </picture>
   <script>setLangSources(document.documentElement.lang);</script>
@@ -59,7 +60,7 @@
 
 <!-- 1b. Tagline and trailer -->
 <section class="intro">
-  <p class="intro-tagline" data-i18n="tagline">An eerie anomaly-hunting adventure tale. Explore a mystical inn. Look for differences, find hidden straw dolls and solve puzzles. Only in this way can you escape your captivity.</p>
+  <p class="intro-tagline" data-i18n="tagline">An eerie anomaly-hunting adventure tale.</p>
   <a class="hero-play" href="#" data-trailer="assets/trailer.mp4">
     <svg class="hero-play-icon" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg>
     <span data-i18n="viewTrailer">View trailer</span>

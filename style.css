@@ -199,16 +199,15 @@ a { color: var(--cream); }
   white-space: nowrap;
 }
 
-/* Same landscape key art on every screen: logo on the left, demon on the right.
-   The hero keeps the picture's 16:9 frame so the art fills it edge to edge
-   without cropping the title or the face. */
+/* The logo sits in the art, so the picture stays anchored to the bottom edge.
+   Desktop uses the landscape key art; portrait screens switch to the vertical
+   crop with the logo centered at the bottom. */
 .hero {
   position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  max-height: 100svh;
+  height: 100svh;
+  min-height: 480px;
   overflow: hidden;
-  background: #0a0706;
+  background: var(--bg);
 }
 
 .hero-art {
@@ -218,11 +217,35 @@ a { color: var(--cream); }
 
 .hero-art img {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  left: 0;
+  bottom: 0;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
+  width: auto;
+  max-width: none;
+}
+
+/* 16:9 and wider: the whole key art fits, so keep it centered */
+@media (min-aspect-ratio: 16/9) {
+  .hero-art img {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* Narrow landscape: filling the height would cut the face, so show the full
+   width, center it, and fade the letterbox edges into the dark surround. */
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) {
+  .hero-art img {
+    top: 50%;
+    bottom: auto;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+  }
 }
 
 /* menu legibility on top, seamless fade into the page at the bottom */
@@ -247,19 +270,60 @@ a { color: var(--cream); }
   background: linear-gradient(to top, var(--bg), rgba(7, 6, 6, 0));
 }
 
+@media (min-aspect-ratio: 2/1) {
+  .hero-art img {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  }
+}
+
+/* Portrait tablets and square windows: vertical art, same bottom anchoring */
+@media (max-aspect-ratio: 1/1) {
+  .hero-art img {
+    left: 50%;
+    transform: translateX(-50%);
+    height: clamp(100%, 150vw, 112%);
+    width: auto;
+  }
+}
+
+@media (max-aspect-ratio: 1/1) and (min-aspect-ratio: 3/4) {
+  .hero-art img {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  }
+}
+
+/* Phones: the logo spans most of the art's width, so the vertical art is shown
+   uncropped at full width and the tagline follows right under it */
+@media (max-aspect-ratio: 2/3) {
+  .hero { height: auto; min-height: 0; }
+  .hero-art { position: relative; display: block; }
+  .hero-art img {
+    position: static;
+    transform: none;
+    width: 100%;
+    height: auto;
+  }
+}
+
 /* ---------- 1b. Tagline and trailer ---------- */
 .intro {
   background: var(--bg);
   text-align: center;
-  padding: clamp(1.4rem, 3.5vw, 2.6rem) 6vw 0;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 6vw 0;
 }
 
 .intro-tagline {
   font-family: var(--font-head);
   font-size: clamp(1.1rem, 2.4vw, 1.6rem);
   line-height: 1.45;
-  max-width: 34em;
+  max-width: 30em;
   margin: 0 auto;
+}
+
+@media (max-aspect-ratio: 2/3) {
+  .intro { padding-top: 1.2rem; }
 }
 
 /* Styled to match the "Wishlist on Steam" button in the top bar */
