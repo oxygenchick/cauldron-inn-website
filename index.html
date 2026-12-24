@@ -4,23 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
-  // Language switching is off for now: the page stays English
-  document.documentElement.lang = 'en';
+  // Pick the language before anything paints: ?lang= link, then a saved choice,
+  // then the browser/system language. Russian only if that language is Russian.
+  (function () {
+    var lang = new URLSearchParams(location.search).get('lang');
+    if (lang !== 'en' && lang !== 'ru') {
+      try { lang = localStorage.getItem('lang'); } catch (e) {}
+    }
+    if (lang !== 'en' && lang !== 'ru') {
+      var primary = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+      lang = String(primary).slice(0, 2).toLowerCase() === 'ru' ? 'ru' : 'en';
+    }
+    document.documentElement.lang = lang;
+  })();
 
   // Point data-src-<lang> / data-srcset-<lang> images at the given language's files
   function setLangSources(lang) {
     document.querySelectorAll('[data-src-' + lang + '], [data-srcset-' + lang + ']').forEach(function (el) {
       var src = el.getAttribute('data-src-' + lang);
       var srcset = el.getAttribute('data-srcset-' + lang);
-      if (src) el.setAttribute('src', src);
+      if (src) el.setAttribute(el.tagName === 'VIDEO' ? 'poster' : 'src', src);
       if (srcset) el.setAttribute('srcset', srcset);
     });
   }
 </script>
-<title data-i18n="metaTitle">Cauldron Inn — A Dark Fairy Tale Psychological Horror Game</title>
-<meta name="description" data-i18n-content="metaDescription" content="Cauldron Inn is a story-driven dark fairy tale psychological horror game centered on anomaly hunting. Wishlist on Steam.">
+<title data-i18n="metaTitle">Cauldron Inn — An Eerie Anomaly-Hunting Adventure Tale</title>
+<meta name="description" data-i18n-content="metaDescription" content="An eerie anomaly-hunting adventure tale. Explore a mystical inn. Look for differences, find hidden straw dolls and solve puzzles. Wishlist on Steam.">
 <meta property="og:title" content="Cauldron Inn">
-<meta property="og:description" content="A story-driven dark fairy tale psychological horror game centered on anomaly hunting.">
+<meta property="og:description" content="An eerie anomaly-hunting adventure tale. Explore a mystical inn. Look for differences, find hidden straw dolls and solve puzzles.">
 <meta property="og:image" content="assets/hero-h.jpg">
 <link rel="icon" type="image/png" href="assets/cat.png">
 <link rel="stylesheet" href="style.css">
@@ -30,7 +41,7 @@
 <header class="topbar" id="topbar">
   <nav class="topbar-nav">
     <a href="#about" data-i18n="navAbout">About</a>
-    <a class="topbar-trailer" href="#" data-trailer="https://www.youtube.com/embed/_yV61SsTjs4?autoplay=1&rel=0" data-i18n="navTrailer">Trailer</a>
+    <a class="topbar-trailer" href="#" data-trailer="assets/trailer.mp4" data-i18n="navTrailer">Trailer</a>
     <a href="#media-kit" data-i18n="navMediaKit">Media Kit</a>
     <a class="topbar-cta" href="https://store.steampowered.com/app/4680470/Cauldron_Inn/" target="_blank" rel="noopener" data-i18n="navWishlist">Wishlist on Steam</a>
   </nav>
@@ -41,16 +52,15 @@
   <h1 class="visually-hidden" data-i18n="gameName">Cauldron Inn</h1>
   <!-- The logo is baked into the art, so the files differ per language; the script below picks one -->
   <picture class="hero-art">
-    <source media="(max-aspect-ratio: 1/1)" data-srcset-en="assets/hero-v.jpg" data-srcset-ru="assets/hero-v-ru.jpg">
-    <img data-src-en="assets/hero-h.jpg" data-src-ru="assets/hero-h-ru.jpg" fetchpriority="high" alt="Cauldron Inn — key art: a grinning wooden mask looms over a cat and a typewriter on a desk" data-i18n-alt="altHero">
+    <img data-src-en="assets/hero-h.jpg" data-src-ru="assets/hero-h-ru.jpg" fetchpriority="high" alt="The Cauldron Inn — key art: a wooden demon with horns and straw hair grins beside the logo" data-i18n-alt="altHero">
   </picture>
   <script>setLangSources(document.documentElement.lang);</script>
 </section>
 
 <!-- 1b. Tagline and trailer -->
 <section class="intro">
-  <p class="intro-tagline reveal" data-i18n="tagline">A story-driven dark fairy tale psychological horror game centered on anomaly hunting</p>
-  <a class="hero-play reveal" href="#" data-trailer="https://www.youtube.com/embed/_yV61SsTjs4?autoplay=1&rel=0">
+  <p class="intro-tagline" data-i18n="tagline">An eerie anomaly-hunting adventure tale. Explore a mystical inn. Look for differences, find hidden straw dolls and solve puzzles. Only in this way can you escape your captivity.</p>
+  <a class="hero-play" href="#" data-trailer="assets/trailer.mp4">
     <svg class="hero-play-icon" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z" fill="currentColor"/></svg>
     <span data-i18n="viewTrailer">View trailer</span>
   </a>
@@ -87,8 +97,8 @@
 <section class="section about-game" id="about">
   <div class="wrap narrow">
     <img class="flourish reveal" src="assets/flourish.png" alt="">
-    <p class="lead reveal" data-i18n="aboutLead1">Cauldron Inn is a story-driven fairy-tale psychological horror game centered around anomaly hunting.</p>
-    <p class="lead reveal" data-i18n="aboutLead2">You wake up trapped inside a mysterious hotel from the early 20th century. To escape, you must carefully examine your surroundings and find the differences &mdash; anomalies that distort reality.</p>
+    <p class="lead reveal" data-i18n="aboutLead1">Cauldron Inn is an eerie story-driven adventure game with anomaly hunting mechanics.</p>
+    <p class="lead reveal" data-i18n="aboutLead2">Explore a mystical inn. Look for differences, find hidden straw dolls and solve puzzles. Only in this way can you escape your captivity.</p>
     <img class="flourish flourish-flip reveal" src="assets/flourish.png" alt="">
     <img class="about-art reveal" src="assets/roses.jpg" alt="A vase of roses with eyes" data-i18n-alt="altRoses">
   </div>
@@ -209,10 +219,10 @@
         <li class="reveal" data-i18n="usp4">6 puzzle mini-games that reveal the plot</li>
       </ul>
       <div class="usp-shots">
-        <img class="framed reveal" src="assets/usp-1.jpg" alt="Anomaly: a head served on a platter" data-i18n-alt="altUsp1">
-        <img class="framed reveal" src="assets/usp-2.jpg" alt="A wicker figure by the window" data-i18n-alt="altUsp2">
-        <img class="framed reveal" src="assets/usp-3.jpg" alt="A grinning mask behind the curtains" data-i18n-alt="altUsp3">
-        <img class="framed reveal" src="assets/usp-4.jpg" alt="Puzzle mini-game revealing a memory" data-i18n-alt="altUsp4">
+        <img class="framed reveal" src="assets/usp-1.jpg" alt="The inn parlor with a mounted fish and a gramophone" data-i18n-alt="altUsp1">
+        <img class="framed reveal" src="assets/usp-2.jpg" alt="Eyeballs scattered through the inn parlor" data-i18n-alt="altUsp2">
+        <img class="framed reveal" src="assets/usp-3.jpg" alt="A straw rooster charm" data-i18n-alt="altUsp3">
+        <img class="framed reveal" src="assets/usp-4.jpg" alt="Animal cards laid out on a wooden table" data-i18n-alt="altUsp4">
       </div>
     </div>
   </div>
@@ -243,7 +253,7 @@
   <div class="wrap">
     <h2 class="reveal">Trailer and Steam Page</h2>
     <div class="media-cards">
-      <a class="media-card reveal" href="https://www.youtube.com/watch?v=_yV61SsTjs4" target="_blank" rel="noopener">
+      <a class="media-card reveal" href="#" data-trailer="assets/trailer.mp4">
         <span class="media-art framed">
           <img class="media-bg" src="assets/hero-h.jpg" alt="Cauldron Inn trailer">
           <span class="media-play">&#9658;</span>
@@ -291,15 +301,18 @@
   <div class="wrap">
     <h2 class="reveal" data-i18n="mediaKitTitle">Media Kit</h2>
     <div class="shots-grid">
-      <img class="framed reveal" src="assets/shot-1.jpg" alt="Main menu of Cauldron Inn" data-i18n-alt="altShot1">
-      <img class="framed reveal" src="assets/shot-2.jpg" alt="Opening a dark door with a candle" data-i18n-alt="altShot2">
-      <img class="framed reveal" src="assets/shot-3.jpg" alt="A suitcase and a gramophone on a desk" data-i18n-alt="altShot3">
-      <img class="framed reveal" src="assets/shot-4.jpg" alt="Full moon over the dark forest" data-i18n-alt="altShot4">
-      <img class="framed reveal" src="assets/shot-5.jpg" alt="A bedroom bathed in red light" data-i18n-alt="altShot5">
-      <img class="framed reveal" src="assets/shot-6.jpg" alt="A bedroom with clocks on the wall" data-i18n-alt="altShot6">
+      <img class="framed reveal" src="assets/shot-1.jpg" alt="The inn parlor with a mounted fish and a gramophone" data-i18n-alt="altShot1">
+      <img class="framed reveal" src="assets/shot-2.jpg" alt="Eyeballs scattered through the inn parlor" data-i18n-alt="altShot2">
+      <img class="framed reveal" src="assets/shot-3.jpg" alt="A pale many-eyed face in a doorway" data-i18n-alt="altShot3">
+      <img class="framed reveal" src="assets/shot-4.jpg" alt="A straw rooster charm" data-i18n-alt="altShot4">
+      <img class="framed reveal" src="assets/shot-5.jpg" alt="Animal cards laid out on a wooden table" data-i18n-alt="altShot5">
+      <img class="framed reveal" src="assets/shot-6.jpg" alt="A picture puzzle revealing a memory" data-i18n-alt="altShot6">
+      <img class="framed reveal" src="assets/shot-7.jpg" alt="A kitten sitting on an armchair" data-i18n-alt="altShot7">
+      <img class="framed reveal" src="assets/shot-8.jpg" alt="Skeletons dancing in a red-lit forest" data-i18n-alt="altShot8">
+      <img class="framed reveal" src="assets/shot-9.jpg" alt="The wooden demon grinning in the dark" data-i18n-alt="altShot9">
     </div>
     <p class="shots-cta reveal">
-      <a class="presskit-btn" href="https://www.dropbox.com/scl/fo/sg7j8khw7mwzvhf98xg59/AA5vyfiGO1DJafVEgjKG46Y?rlkey=o7ux6tuu0w7fjqwzqslfqrgg5&amp;st=qma2tcs4&amp;dl=0" target="_blank" rel="noopener" data-i18n="pressKit">Download Press Kit</a>
+      <a class="presskit-btn" href="https://www.dropbox.com/scl/fo/sg7j8khw7mwzvhf98xg59/AA5vyfiGO1DJafVEgjKG46Y?rlkey=vednt7i7uy7pvl06v04huge46&amp;st=018qm601&amp;dl=0" target="_blank" rel="noopener" data-i18n="pressKit">Download Press Kit</a>
     </p>
   </div>
 </section>
@@ -328,11 +341,11 @@
       </div>
       <div class="contacts-links">
         <a href="https://store.steampowered.com/app/4680470/Cauldron_Inn/" target="_blank" rel="noopener">Visit Steam page</a>
-        <a href="https://www.youtube.com/watch?v=_yV61SsTjs4" target="_blank" rel="noopener">View trailer</a>
+        <a href="#" data-trailer="assets/trailer.mp4">View trailer</a>
       </div>
     </div>
   </div>
-  <p class="footer-note">&copy; 2026 Oxygen Chick &middot; Cauldron Inn</p>
+  <p class="footer-note">&copy; 2027 Oxygen Chick &middot; Cauldron Inn</p>
 </section>
 
 <div class="subscribe-block">
@@ -356,10 +369,14 @@
 </div>
 
 <footer class="footer">
+  <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria-label="langLabel">
+    <button type="button" data-set-lang="en" lang="en">EN</button>
+    <button type="button" data-set-lang="ru" lang="ru">RU</button>
+  </div>
   <p class="footer-line">
     <span class="footer-item"><span data-i18n="footerContact">Contact:</span> <a href="mailto:pavelefremov@me.com">pavelefremov@me.com</a></span>
     <span class="footer-sep">&middot;</span>
-    <span class="footer-item">&copy; 2026 Oxygen Chick</span>
+    <span class="footer-item">&copy; 2027 Oxygen Chick</span>
     <span class="footer-sep">&middot;</span>
     <span class="footer-item" data-i18n="gameName">Cauldron Inn</span>
   </p>
@@ -373,7 +390,9 @@
 <div class="video-overlay" id="videoOverlay" hidden>
   <button class="video-close" aria-label="Close" data-i18n-aria-label="close">&times;</button>
   <div class="video-wrap">
-    <iframe id="videoFrame" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    <video id="videoPlayer" controls playsinline preload="metadata" poster="assets/hero-h.jpg" data-src-en="assets/hero-h.jpg" data-src-ru="assets/hero-h-ru.jpg">
+      <source src="assets/trailer.mp4" type="video/mp4">
+    </video>
   </div>
 </div>
 

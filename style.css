@@ -36,10 +36,10 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  --cream: #e6dec7;
-  --cream-dim: #bfb49a;
+  --cream: #d4b496;
+  --cream-dim: #b08d72;
   --bg: #070606;
-  --frame: rgba(230, 222, 199, .92);
+  --frame: rgba(212, 180, 150, .9);
   --font-head: 'Special Elite', 'Courier New', serif;
   --font-body: 'Cutive', 'Georgia', serif;
 }
@@ -199,17 +199,16 @@ a { color: var(--cream); }
   white-space: nowrap;
 }
 
-/* The logo is painted into the bottom of the key art, so the art is always
-   anchored to the bottom edge and only ever loses forest at the top.
-   Height is clamped between "fill the screen" and "112% of the screen":
-   narrow windows crop the curtains at the sides, wide windows crop the top,
-   ultra-wide windows get dark side margins instead of losing the mask's eyes. */
+/* Same landscape key art on every screen: logo on the left, demon on the right.
+   The hero keeps the picture's 16:9 frame so the art fills it edge to edge
+   without cropping the title or the face. */
 .hero {
   position: relative;
-  height: 100svh;
-  min-height: 480px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 100svh;
   overflow: hidden;
-  background: var(--bg);
+  background: #0a0706;
 }
 
 .hero-art {
@@ -219,12 +218,11 @@ a { color: var(--cream); }
 
 .hero-art img {
   position: absolute;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
-  height: clamp(100%, 56.25vw, 112%);
-  width: auto;
-  max-width: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 /* menu legibility on top, seamless fade into the page at the bottom */
@@ -249,55 +247,19 @@ a { color: var(--cream); }
   background: linear-gradient(to top, var(--bg), rgba(7, 6, 6, 0));
 }
 
-@media (min-aspect-ratio: 2/1) {
-  .hero-art img {
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-  }
-}
-
-/* Portrait tablets and square windows: vertical art, same bottom anchoring */
-@media (max-aspect-ratio: 1/1) {
-  .hero-art img { height: clamp(100%, 150vw, 112%); }
-}
-
-@media (max-aspect-ratio: 1/1) and (min-aspect-ratio: 3/4) {
-  .hero-art img {
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-  }
-}
-
-/* Phones: the logo spans most of the art's width, so the vertical art is shown
-   uncropped at full width and the tagline follows right under it */
-@media (max-aspect-ratio: 2/3) {
-  .hero { height: auto; min-height: 0; }
-  .hero-art { position: relative; display: block; }
-  .hero-art img {
-    position: static;
-    transform: none;
-    width: 100%;
-    height: auto;
-  }
-}
-
 /* ---------- 1b. Tagline and trailer ---------- */
 .intro {
   background: var(--bg);
   text-align: center;
-  padding: clamp(2.5rem, 6vw, 4.5rem) 6vw 0;
+  padding: clamp(1.4rem, 3.5vw, 2.6rem) 6vw 0;
 }
 
 .intro-tagline {
   font-family: var(--font-head);
   font-size: clamp(1.1rem, 2.4vw, 1.6rem);
   line-height: 1.45;
-  max-width: 30em;
+  max-width: 34em;
   margin: 0 auto;
-}
-
-@media (max-aspect-ratio: 2/3) {
-  .intro { padding-top: 1.2rem; }
 }
 
 /* Styled to match the "Wishlist on Steam" button in the top bar */
@@ -357,14 +319,14 @@ a { color: var(--cream); }
   color: var(--cream);
   background: transparent;
   border: none;
-  border-bottom: 1px solid rgba(230, 222, 199, .4);
+  border-bottom: 1px solid rgba(212, 180, 150, .4);
   border-radius: 0;
   padding: .45rem .15rem;
   outline: none;
   transition: border-color .3s ease;
 }
 
-.subscribe-input::placeholder { color: rgba(230, 222, 199, .32); }
+.subscribe-input::placeholder { color: rgba(212, 180, 150, .32); }
 .subscribe-input:focus { border-bottom-color: var(--cream); }
 
 /* same as the "View trailer" button */
@@ -706,7 +668,7 @@ a { color: var(--cream); }
 
 .roadmap-panel {
   position: relative;
-  background: rgba(233, 226, 210, .13);
+  background: rgba(212, 180, 150, .12);
   border-top: 2px solid var(--frame);
   border-bottom: 2px solid var(--frame);
   padding: clamp(1.6rem, 4vw, 2.8rem) clamp(1.2rem, 4vw, 3rem);
@@ -716,7 +678,7 @@ a { color: var(--cream); }
   position: absolute;
   width: 26px;
   height: 26px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M25 3 C10 3 3 8 3 14 a5.5 5.5 0 1 0 11 0 a4 4 0 0 0 -8 0' fill='none' stroke='%23e6dec7' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M25 3 C10 3 3 8 3 14 a5.5 5.5 0 1 0 11 0 a4 4 0 0 0 -8 0' fill='none' stroke='%23d4b496' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .curl-tl { top: -13px; left: -10px; transform: scaleX(-1); }
@@ -737,7 +699,7 @@ a { color: var(--cream); }
   font-size: clamp(1.05rem, 1.8vw, 1.3rem);
   padding-bottom: .8rem;
   margin-bottom: .9rem;
-  border-bottom: 1px solid rgba(230, 222, 199, .45);
+  border-bottom: 1px solid rgba(212, 180, 150, .45);
 }
 
 .roadmap-col ul { list-style: none; color: var(--cream-dim); }
@@ -1015,7 +977,7 @@ a { color: var(--cream); }
   text-align: center;
   margin-top: clamp(3rem, 7vw, 5rem);
   font-size: .8em;
-  color: rgba(230, 222, 199, .5);
+  color: rgba(212, 180, 150, .5);
 }
 
 /* ---------- Footer ---------- */
@@ -1061,7 +1023,7 @@ a { color: var(--cream); }
 }
 
 .subscribe-note .subscribe-btn:hover,
-.subscribe-note .subscribe-btn:focus-visible { background: var(--ink); color: #cfc8a8; }
+.subscribe-note .subscribe-btn:focus-visible { background: var(--ink); color: var(--cream); }
 
 .subscribe-note .subscribe-error { color: #8a2a1c; text-align: center; }
 
@@ -1074,8 +1036,37 @@ a { color: var(--cream); }
 
 .footer {
   text-align: center;
-  padding: 0 6vw clamp(1.8rem, 4vw, 2.6rem);
+  padding: clamp(1.2rem, 3vw, 1.8rem) 6vw clamp(1.8rem, 4vw, 2.6rem);
   background: var(--bg);
+}
+
+.lang-switch {
+  display: flex;
+  justify-content: center;
+  gap: .7rem;
+  margin: 0 0 clamp(1.4rem, 3vw, 2rem);
+}
+
+.lang-switch button {
+  font-family: var(--font-head);
+  font-size: .95rem;
+  line-height: 1.2;
+  color: var(--cream);
+  background: rgba(7, 6, 6, .45);
+  border: 1px solid var(--cream);
+  border-radius: 2px;
+  padding: .4rem 1rem;
+  cursor: pointer;
+  transition: background .3s ease, color .3s ease;
+}
+
+.lang-switch button:hover,
+.lang-switch button:focus-visible { background: var(--cream); color: var(--bg); outline: none; }
+
+.lang-switch button[aria-pressed="true"] {
+  background: var(--cream);
+  color: var(--bg);
+  cursor: default;
 }
 
 .footer-line {
@@ -1115,7 +1106,7 @@ a { color: var(--cream); }
   max-width: 680px;
   font-size: .72rem;
   line-height: 1.6;
-  color: rgba(230, 222, 199, .45);
+  color: rgba(212, 180, 150, .45);
 }
 
 /* ---------- Lightbox ---------- */
@@ -1178,10 +1169,11 @@ a { color: var(--cream); }
   box-shadow: 0 20px 80px rgba(0, 0, 0, .9);
 }
 
-.video-wrap iframe {
+.video-wrap video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   border: none;
+  background: #000;
 }

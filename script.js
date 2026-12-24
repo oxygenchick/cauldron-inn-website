@@ -39,20 +39,22 @@ lightbox.addEventListener('click', closeLightbox);
 
 // Video overlay for the trailer
 const videoOverlay = document.getElementById('videoOverlay');
-const videoFrame = document.getElementById('videoFrame');
+const videoPlayer = document.getElementById('videoPlayer');
 
 document.querySelectorAll('[data-trailer]').forEach((btn) => {
   btn.addEventListener('click', (e) => {
     e.preventDefault();
-    videoFrame.src = btn.dataset.trailer;
     videoOverlay.hidden = false;
     document.body.style.overflow = 'hidden';
+    videoPlayer.currentTime = 0;
+    videoPlayer.play().catch(() => {});
   });
 });
 
 function closeVideo() {
   videoOverlay.hidden = true;
-  videoFrame.src = '';
+  videoPlayer.pause();
+  videoPlayer.currentTime = 0;
   document.body.style.overflow = '';
 }
 
