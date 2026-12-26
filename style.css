@@ -200,8 +200,8 @@ a { color: var(--cream); }
 }
 
 /* The logo sits in the art, so the picture stays anchored to the bottom edge.
-   Desktop uses the landscape key art; portrait screens switch to the vertical
-   crop with the logo centered at the bottom. */
+   Desktop uses the landscape key art; portrait screens use the tall crop
+   with the same straight-looking demon and the logo centered at the bottom. */
 .hero {
   position: relative;
   height: 100svh;
@@ -277,7 +277,7 @@ a { color: var(--cream); }
   }
 }
 
-/* Portrait tablets and square windows: vertical art, same bottom anchoring */
+/* Portrait tablets and square windows: tall art, same bottom anchoring */
 @media (max-aspect-ratio: 1/1) {
   .hero-art img {
     left: 50%;
@@ -294,8 +294,8 @@ a { color: var(--cream); }
   }
 }
 
-/* Phones: the logo spans most of the art's width, so the vertical art is shown
-   uncropped at full width and the tagline follows right under it */
+/* Phones: the tall art is shown uncropped at full width, logo at the bottom,
+   and the tagline follows right under it */
 @media (max-aspect-ratio: 2/3) {
   .hero { height: auto; min-height: 0; }
   .hero-art { position: relative; display: block; }

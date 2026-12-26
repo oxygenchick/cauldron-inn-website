@@ -50,12 +50,11 @@
 <!-- 1. Hero -->
 <section class="hero" id="hero">
   <h1 class="visually-hidden" data-i18n="gameName">Cauldron Inn</h1>
-  <!-- The logo is baked into the art, so the files differ per language; the script below picks one -->
+  <!-- Same English key art in both languages: the demon looks straight into the frame -->
   <picture class="hero-art">
-    <source media="(max-aspect-ratio: 1/1)" data-srcset-en="assets/hero-v.jpg" data-srcset-ru="assets/hero-v-ru.jpg">
-    <img data-src-en="assets/hero-h.jpg" data-src-ru="assets/hero-h-ru.jpg" fetchpriority="high" alt="The Cauldron Inn — key art: a wooden demon with horns and straw hair grins beside the logo" data-i18n-alt="altHero">
+    <source media="(max-aspect-ratio: 1/1)" srcset="assets/hero-v.jpg?v=center">
+    <img src="assets/hero-h.jpg" fetchpriority="high" alt="The Cauldron Inn — key art: a wooden demon with horns and straw hair grins beside the logo" data-i18n-alt="altHero">
   </picture>
-  <script>setLangSources(document.documentElement.lang);</script>
 </section>
 
 <!-- 1b. Tagline and trailer -->
@@ -391,7 +390,7 @@
 <div class="video-overlay" id="videoOverlay" hidden>
   <button class="video-close" aria-label="Close" data-i18n-aria-label="close">&times;</button>
   <div class="video-wrap">
-    <video id="videoPlayer" controls playsinline preload="metadata" poster="assets/hero-h.jpg" data-src-en="assets/hero-h.jpg" data-src-ru="assets/hero-h-ru.jpg">
+    <video id="videoPlayer" controls playsinline preload="metadata" poster="assets/hero-h.jpg">
       <source src="assets/trailer.mp4" type="video/mp4">
     </video>
   </div>
